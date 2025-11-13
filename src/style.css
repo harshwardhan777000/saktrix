@@ -1,0 +1,104 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* Source directive for Tailwind CSS v4 */
+@source '../../';
+
+@layer base {
+  :root {
+    font-family: 'Poppins', system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.5;
+    font-weight: 400;
+
+    color-scheme: dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: #000000;
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+}
+
+@layer components {
+  .cyber-button {
+    @apply px-6 py-3 rounded-lg font-bold transition-all duration-300 ease-in-out transform hover:scale-105;
+  }
+
+  .cyber-button-primary {
+    @apply cyber-button bg-gradient-to-r from-neon-cyan to-neon-purple text-white shadow-lg shadow-neon-cyan/30 hover:shadow-neon-cyan/50 hover:shadow-[0_0_20px_rgba(0,255,255,0.7)];
+  }
+
+  .cyber-card {
+    @apply border border-neon-cyan/30 rounded-xl p-6 transition-all duration-300 ease-in-out hover:border-neon-cyan hover:shadow-lg hover:shadow-neon-cyan/20 relative;
+  }
+  
+  .cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0.75rem;
+    padding: 1px;
+    background: linear-gradient(45deg, #00FFFF, #8A2BE2, #FF00FF);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .cyber-card:hover::before {
+    opacity: 1;
+  }
+
+  .cyber-glow {
+    @apply shadow-[0_0_15px_rgba(0,255,255,0.5)];
+  }
+
+  .cyber-text-glow {
+    @apply text-neon-cyan drop-shadow-[0_0_5px_rgba(0,255,255,0.7)];
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8A2BE2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00BFFF;
+}

@@ -1,0 +1,347 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-cyber-dark: #0a0a0a;
+  --color-cyber-black: #000000;
+  --color-neon-cyan: #00FFFF;
+  --color-neon-purple: #8A2BE2;
+  --color-neon-magenta: #FF00FF;
+  --color-neon-blue: #00BFFF;
+  --color-electric-blue: #7DF9FF;
+  --color-violet-purple: #8A2BE2;
+  
+  --font-orbitron: 'Orbitron', sans-serif;
+  --font-space-grotesk: 'Space Grotesk', sans-serif;
+  --font-poppins: 'Poppins', sans-serif;
+  --font-rajdhani: 'Rajdhani', sans-serif;
+}
+
+@layer base {
+  :root {
+    font-family: var(--font-poppins), system-ui, Avenir, Helvetica, Arial, sans-serif;
+    line-height: 1.6;
+    font-weight: 400;
+
+    color-scheme: dark;
+    color: rgba(255, 255, 255, 0.87);
+    background-color: var(--color-cyber-black);
+
+    font-synthesis: none;
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    
+    /* Prevent overscroll */
+    overscroll-behavior: none;
+  }
+
+  html {
+    overscroll-behavior: none;
+    height: 100%;
+  }
+
+  body {
+    margin: 0;
+    min-width: 320px;
+    min-height: 100vh;
+    overflow-x: hidden;
+    overscroll-behavior: none;
+    height: 100%;
+    -webkit-overflow-scrolling: touch;
+  }
+  
+  #app {
+    height: 100%;
+    overscroll-behavior: none;
+  }
+  
+  /* Consistent heading styles */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-orbitron);
+    font-weight: 700;
+    line-height: 1.2;
+    margin-top: 0;
+    margin-bottom: 1rem;
+    color: var(--color-neon-cyan);
+  }
+  
+  h1 {
+    font-size: 3rem;
+    line-height: 1.1;
+    margin-bottom: 1.5rem;
+  }
+  
+  h2 {
+    font-size: 2.25rem;
+    line-height: 1.2;
+    margin-bottom: 1.25rem;
+  }
+  
+  h3 {
+    font-size: 1.75rem;
+    line-height: 1.3;
+    margin-bottom: 1rem;
+  }
+  
+  h4 {
+    font-size: 1.5rem;
+    line-height: 1.3;
+  }
+  
+  h5 {
+    font-size: 1.25rem;
+    line-height: 1.4;
+  }
+  
+  h6 {
+    font-size: 1.125rem;
+    line-height: 1.4;
+  }
+  
+  p {
+    margin-top: 0;
+    margin-bottom: 1rem;
+    line-height: 1.7;
+  }
+  
+  a {
+    color: var(--color-neon-cyan);
+    text-decoration: none;
+  }
+  
+  a:hover {
+    color: var(--color-electric-blue);
+  }
+}
+
+@layer components {
+  .cyber-button {
+    @apply px-6 py-3 rounded-lg font-bold transition-all duration-300 ease-in-out transform hover:scale-105;
+  }
+
+  .cyber-button-primary {
+    @apply px-6 py-3 rounded-lg font-bold transition-all duration-300 ease-in-out transform bg-gradient-to-r from-neon-cyan to-neon-purple text-white shadow-lg shadow-neon-cyan/30 hover:scale-105 hover:shadow-neon-cyan/50 hover:shadow-[0_0_20px_rgba(0,255,255,0.7)];
+  }
+
+  .cyber-card {
+    @apply border border-neon-cyan/30 rounded-xl p-6 transition-all duration-300 ease-in-out hover:border-neon-cyan hover:shadow-lg hover:shadow-neon-cyan/20 relative;
+  }
+  
+  .cyber-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    border-radius: 0.75rem;
+    padding: 1px;
+    background: linear-gradient(45deg, #00FFFF, #8A2BE2, #FF00FF);
+    -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+    -webkit-mask-composite: xor;
+    mask-composite: exclude;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+  }
+  
+  .cyber-card:hover::before {
+    opacity: 1;
+  }
+
+  .cyber-glow {
+    @apply shadow-[0_0_15px_rgba(0,255,255,0.5)];
+  }
+
+  .cyber-text-glow {
+    @apply text-neon-cyan drop-shadow-[0_0_5px_rgba(0,255,255,0.7)];
+  }
+
+  /* Glass card for services page */
+  .glass-card {
+    @apply backdrop-blur-lg border rounded-2xl transition-all duration-500 ease-out;
+  }
+
+  /* Glass badge for services page */
+  .glass-badge {
+    @apply backdrop-blur-sm border rounded-full transition-all duration-300 ease-out;
+  }
+  
+  /* Ripple container for buttons */
+  .ripple-container {
+    position: relative;
+    overflow: hidden;
+  }
+  
+  /* Consistent text styles */
+  .heading-xl {
+    @apply text-5xl md:text-6xl font-orbitron font-bold mb-6;
+  }
+  
+  .heading-lg {
+    @apply text-4xl font-orbitron font-bold mb-5;
+  }
+  
+  .heading-md {
+    @apply text-3xl font-orbitron font-bold mb-4;
+  }
+  
+  .heading-sm {
+    @apply text-2xl font-orbitron font-bold mb-3;
+  }
+  
+  .body-text {
+    @apply text-lg font-poppins text-gray-300;
+  }
+  
+  .body-text-lg {
+    @apply text-xl font-poppins text-gray-300;
+  }
+  
+  .body-text-sm {
+    @apply text-base font-poppins text-gray-300;
+  }
+  
+  .section-description {
+    @apply text-xl font-poppins text-gray-300 max-w-3xl mx-auto;
+  }
+}
+
+/* Custom animations */
+@keyframes float {
+  0% { transform: translateY(0px); }
+  50% { transform: translateY(-20px); }
+  100% { transform: translateY(0px); }
+}
+
+.float-animation {
+  animation: float 6s ease-in-out infinite;
+}
+
+/* Specific animation for the top SAKTRIX text */
+.top-saktrix-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Floating text animation for services page */
+.floating-text {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* Shimmer text effect */
+.shimmer-text {
+  background: linear-gradient(90deg, #00FFFF, #8A2BE2, #00FFFF);
+  background-size: 200% 200%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 2s ease-in-out infinite;
+}
+
+@keyframes shimmer {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Ripple animation for buttons */
+@keyframes ripple {
+  0% {
+    transform: scale(0);
+    opacity: 1;
+  }
+  100% {
+    transform: scale(2);
+    opacity: 0;
+  }
+}
+
+.ripple-effect {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.7);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+}
+
+/* Custom scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0a0a0a;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #8A2BE2;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #00BFFF;
+}
+
+/* Custom cursor styles - removed the global cursor: none to allow our custom cursor to work properly */
+/* Custom cursor will be handled by the React component instead */
+
+/* CTA Button Ripple Effect */
+.cta-button-ripple {
+  position: absolute;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: scale(0);
+  animation: ripple 0.6s linear;
+  pointer-events: none;
+}
+
+/* Enhanced shimmer animation for gradients */
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+/* Flipper box animations */
+.rotate-y-0 {
+  transform: rotateY(0deg);
+}
+
+.rotate-y-180 {
+  transform: rotateY(180deg);
+}
+
+.rotate-y-360 {
+  transform: rotateY(360deg);
+}
+
+/* Flipper box container */
+.flipper-container {
+  perspective: 1000px;
+}
+
+.flipper-card {
+  transform-style: preserve-3d;
+  transition: transform 0.7s;
+  transform-origin: center;
+}
+
+.flipper-card.flipped {
+  transform: rotateY(180deg);
+}
+
+.backface-hidden {
+  backface-visibility: hidden;
+}
+
+/* Pulse animation for interactive elements */
+@keyframes pulse {
+  0% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0.7); }
+  70% { box-shadow: 0 0 0 10px rgba(0, 255, 255, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(0, 255, 255, 0); }
+}
+
+.pulse-animation {
+  animation: pulse 2s infinite;
+}
